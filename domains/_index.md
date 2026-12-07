@@ -1,8 +1,11 @@
-# 领域知识库索引（`domains/`）
+# TFLN 光调制器领域知识库索引（`domains/`）
 
-每次复现一种新的器件或物理体系，均按 `_template.md` 沉淀为一张独立的领域卡片并登记于此，供后续任务启动时按需检索加载。
+按薄膜铌酸锂（TFLN / LNOI）调制器四大核心研发主线分组沉淀；启动新课题前先查本表加载已有卡片，任务收口时按 `_template.md` 持续新增。
 
-| 领域卡片 | 器件类型 | 核心仿真工具 | 核心硬锚点 | 状态 |
+| 分支目录 | 领域卡片 | 器件 / 方向 | 核心仿真工具 | 状态 |
 |---|---|---|---|---|
-| [tfln_mzm.md](./tfln_mzm.md) | 薄膜铌酸锂（LNOI）马赫-曾德尔调制器（调制区 + 行波电极 + 无源器件） | COMSOL 6.4 + HFSS 2026 R1 + Lumerical MODE 2026 R1 | `neff` (+0.008% 跨软件), `Z0/np/α`, `60 GHz S21/EO`, `MMI/弯曲/端面` | ✅ 已验证 |
-| *待扩展* | 如：硅光微环（MRR）、光栅耦合器（GC）、无源波分复用器（AWG/PSR）、超表面等 | 按需扩展 | 按需扩展 | 🌱 待沉淀 |
+| `tfln_modulators/` | [tfln_mzm.md](./tfln_modulators/tfln_mzm.md) | 薄膜铌酸锂马赫-曾德尔调制器（调制区 + CPW + 无源） | COMSOL 6.4 + HFSS 2026 + Lumerical MODE | ✅ 已验证 |
+| `tfln_modulators/` | *待沉淀* | 折叠臂 MZM / 迈克尔逊 MRM / IQ 调制器 / 微环 MRR | COMSOL + Lumerical | 🌱 规划中 |
+| `tfln_twe/` | [README.md](./tfln_twe/README.md) | CL-TWE 容性加载 T 形慢波电极（>100 GHz）/ 石英与背刻蚀衬底 | ANSYS HFSS / PyAEDT | 🌱 规划中 |
+| `tfln_passive/` | [README.md](./tfln_passive/README.md) | 倒锥 SSC（<1.5 dB）/ 光栅耦合器 GC / PSR / 热光移相器 | Lumerical EME / 3D FDTD / COMSOL | 🌱 规划中 |
+| `tfln_testing/` | [README.md](./tfln_testing/README.md) | SITRI PDK 版图（KLayout）/ VNA 校准与高频 EO $S_{21}$ 实测反演 | KLayout + Python 反演 | 🌱 规划中 |

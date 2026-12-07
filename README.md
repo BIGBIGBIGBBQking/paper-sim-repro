@@ -22,24 +22,30 @@
 
 ```text
 ~/.agents/skills/paper-sim-repro/
-├── SKILL.md                          # Agent 自动发现与执行的标准指令集
-├── README.md                         # 本使用手册（详细流程、DOE 指南与命令速查）
-├── LICENSE                           # MIT 开源协议
-├── .gitignore                        # 忽略缓存与大型仿真工程文件
-├── domains/                          # 可持续成长的器件领域知识库
-│   ├── _index.md                     # 领域索引表（启动任务时自动检索）
-│   ├── _template.md                  # 新器件/新物理领域卡片模板
-│   └── tfln_mzm.md                   # 首个实证卡片：薄膜铌酸锂 MZM 调制器
-├── references/
-│   ├── solver_pitfalls.md            # COMSOL / HFSS / Lumerical 三大商业软件实战避坑库
-│   ├── root_cause_checklist.md       # 5 层控制变量偏差排查清单
-│   ├── workspace_naming_convention.md # 下次复现标准 8 目录骨架与文件命名 5 铁律
-│   └── evolution_log.md              # Skill 成长与版本演进日志
-└── templates/
-    ├── checkpoints_template.csv      # 量化验收检查点总表模板（C1..Cn）
-    ├── handoff_template.md           # 跨会话单页交接模板
-    ├── pub_style.py                  # 出版级统一绘图样式模块（兼容 modelviz-skill）
-    └── polish_docx.py                # pandoc 生成 Word 的无损 OOXML 样式美化脚本
+├── SKILL.md                             # Agent 自动发现与执行的标准指令集
+├── README.md                            # 本使用手册（详细流程、DOE 指南与命令速查）
+├── CHANGELOG.md                         # 版本成长与演进日志
+├── LICENSE                              # MIT 开源协议
+├── .gitignore                           # 忽略缓存与大型仿真工程文件
+├── domains/                             # 【TFLN 光调制器垂直领域知识库】
+│   ├── _index.md                        #   领域总索引（启动任务时自动检索）
+│   ├── _template.md                     #   新器件卡片标准模板
+│   ├── tfln_modulators/                 #   MZM / 折叠臂 / MRM / IQ / MRR
+│   │   └── tfln_mzm.md                  #     首个实证卡片：薄膜铌酸锂 MZM 调制器
+│   ├── tfln_twe/                        #   CL-TWE 100 GHz+ 行波电极与衬底工程
+│   ├── tfln_passive/                    #   倒锥 SSC / 光栅耦合器 / MMI / PSR
+│   └── tfln_testing/                    #   SITRI PDK 版图与 VNA/EO 实测反演
+├── references/                          # 【方法论与避坑库】
+│   ├── solver_pitfalls.md               #   COMSOL / HFSS / Lumerical 三大商业软件实战避坑库
+│   ├── root_cause_checklist.md          #   5 层控制变量偏差排查清单
+│   └── workspace_naming_convention.md   #   标准 8 目录骨架与文件命名 5 铁律
+├── scripts/                             # 【可执行工具箱】
+│   ├── init_project.py                  #   一键创建标准 8 目录新复现工程
+│   ├── pub_style.py                     #   出版级统一绘图样式模块（兼容 modelviz-skill）
+│   └── polish_docx.py                   #   pandoc 生成 Word 的无损 OOXML 样式美化脚本
+└── templates/                           # 【纯文本/表格模板】
+    ├── checkpoints_template.csv         #   量化验收检查点总表模板（C1..Cn）
+    └── handoff_template.md              #   跨会话单页交接模板
 ```
 
 ---
@@ -94,8 +100,8 @@ git clone https://github.com/BIGBIGBIGBBQking/paper-sim-repro.git "$env:USERPROF
 
 ## 六、内置模板与脚本快速用法
 
-### 1. 出版级统一绘图（`templates/pub_style.py`）
-将 `templates/pub_style.py` 复制到项目的 `figs_pub/` 目录后，在任意绘图脚本中导入：
+### 1. 出版级统一绘图（`scripts/pub_style.py`）
+将 `scripts/pub_style.py` 复制到项目的 `05_figs_pub/` 目录（或运行 `python scripts/init_project.py <项目路径>` 自动初始化）：
 
 ```python
 import matplotlib.pyplot as plt
@@ -111,7 +117,7 @@ ax.legend(frameon=False)
 save_pub(fig, "figs_pub", "fig_demo", vector=True)  # 同时输出 300 DPI PNG + 矢量 PDF
 ```
 
-### 2. Markdown 一键导出出版级 Word 报告（`pandoc` + `templates/polish_docx.py`）
+### 2. Markdown 一键导出出版级 Word 报告（`pandoc` + `scripts/polish_docx.py`）
 在项目根目录（确保 Markdown 中的图片相对路径有效）运行：
 
 ```powershell
@@ -121,7 +127,7 @@ pandoc "总报告.md" -o "总报告.docx" `
   --toc --toc-depth=3 --resource-path="."
 
 # 2) 无损 OOXML 美化（深蓝表头+白字加粗、斑马纹、微软雅黑/Times New Roman、居中插图、A4 2.2 cm 页边距）
-python "$env:USERPROFILE\.agents\skills\paper-sim-repro\templates\polish_docx.py" "总报告.docx"
+python "$env:USERPROFILE\.agents\skills\paper-sim-repro\scripts\polish_docx.py" "总报告.docx"
 ```
 
 > **注意**：`polish_docx.py` 仅使用 Python 标准库（`zipfile` + `xml.etree.ElementTree`），并通过 `iterparse(events=('start-ns',))` 完整保留所有 OOXML 命名空间，零外部依赖、零 `ns0:` 污染。
@@ -156,5 +162,5 @@ python "$env:USERPROFILE\.agents\skills\paper-sim-repro\templates\polish_docx.py
 2. **做完任务后自动沉淀**：每完成一篇论文或一种新器件（比如你刚做完一个无源微环或光栅耦合器），只需在收口时说一句*“把这次的经验沉淀到 `paper-sim-repro`”*，Agent 会自动：
    - 把新踩的软件 API/边界/网格坑追加到 [references/solver_pitfalls.md](./references/solver_pitfalls.md)；
    - 基于 [domains/_template.md](./domains/_template.md) 生成一张新的领域卡片（如 `domains/passive_mrr.md`）并登记到 [domains/_index.md](./domains/_index.md)；
-   - 在 [references/evolution_log.md](./references/evolution_log.md) 追加一条成长记录。
+   - 在 [CHANGELOG.md](./CHANGELOG.md) 追加一条成长记录。
 3. **一键同步到 GitHub**：每次沉淀完后只需运行 `git add . && git commit -m "learn: add <device> domain card" && git push`，你的 GitHub 仓库就会像科研活字典一样持续长大。
