@@ -33,6 +33,7 @@
 ├── references/
 │   ├── solver_pitfalls.md            # COMSOL / HFSS / Lumerical 三大商业软件实战避坑库
 │   ├── root_cause_checklist.md       # 5 层控制变量偏差排查清单
+│   ├── workspace_naming_convention.md # 下次复现标准 8 目录骨架与文件命名 5 铁律
 │   └── evolution_log.md              # Skill 成长与版本演进日志
 └── templates/
     ├── checkpoints_template.csv      # 量化验收检查点总表模板（C1..Cn）

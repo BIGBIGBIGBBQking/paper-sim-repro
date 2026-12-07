@@ -68,5 +68,5 @@ At the end of every completed paper reproduction or new device DOE (e.g., passiv
 
 - **Detailed User Guide**: [README.md](./README.md)
 - **Domain Knowledge Base**: [domains/_index.md](./domains/_index.md), [domains/_template.md](./domains/_template.md), [domains/tfln_mzm.md](./domains/tfln_mzm.md)
-- **Solver Pitfalls & Evolution**: [references/solver_pitfalls.md](./references/solver_pitfalls.md), [references/root_cause_checklist.md](./references/root_cause_checklist.md), [references/evolution_log.md](./references/evolution_log.md)
+- **Solver Pitfalls & Evolution**: [references/solver_pitfalls.md](./references/solver_pitfalls.md), [references/root_cause_checklist.md](./references/root_cause_checklist.md), [references/workspace_naming_convention.md](./references/workspace_naming_convention.md), [references/evolution_log.md](./references/evolution_log.md)
 - **Templates**: [checkpoints_template.csv](./templates/checkpoints_template.csv), [handoff_template.md](./templates/handoff_template.md), [pub_style.py](./templates/pub_style.py), [polish_docx.py](./templates/polish_docx.py)
