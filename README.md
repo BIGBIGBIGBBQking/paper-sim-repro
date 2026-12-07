@@ -26,9 +26,14 @@
 ├── README.md                         # 本使用手册（详细流程、DOE 指南与命令速查）
 ├── LICENSE                           # MIT 开源协议
 ├── .gitignore                        # 忽略缓存与大型仿真工程文件
+├── domains/                          # 可持续成长的器件领域知识库
+│   ├── _index.md                     # 领域索引表（启动任务时自动检索）
+│   ├── _template.md                  # 新器件/新物理领域卡片模板
+│   └── tfln_mzm.md                   # 首个实证卡片：薄膜铌酸锂 MZM 调制器
 ├── references/
 │   ├── solver_pitfalls.md            # COMSOL / HFSS / Lumerical 三大商业软件实战避坑库
-│   └── root_cause_checklist.md       # 5 层控制变量偏差排查清单
+│   ├── root_cause_checklist.md       # 5 层控制变量偏差排查清单
+│   └── evolution_log.md              # Skill 成长与版本演进日志
 └── templates/
     ├── checkpoints_template.csv      # 量化验收检查点总表模板（C1..Cn）
     ├── handoff_template.md           # 跨会话单页交接模板
@@ -138,4 +143,17 @@ python "$env:USERPROFILE\.agents\skills\paper-sim-repro\templates\polish_docx.py
 - **Q2：Word 正打开旧报告时重新导出报错 `PermissionError` 怎么办？**  
   关闭 Word 后再运行，或输出为 `总报告_v2.docx` 避免文件锁冲突。
 - **Q3：如何不断增强这个 Skill？**  
-  每当你攻克一个新的仿真软件版本 Bug 或总结出新的物理排查套路，直接追加到 `references/solver_pitfalls.md` 或 `references/root_cause_checklist.md`，下一次跨会话任务就会自动继承全部经验。
+  见下方第九节的自我成长闭环机制。
+
+---
+
+## 九、自我成长机制（Self-Evolution：越用越强的科研 Skill）
+
+本 Skill 内置 **Stage 7（Self-Evolution Protocol）**，专门为“长期做不同器件（无源滤波器、微环调制器、光栅耦合器、波分复用器、超表面等）”设计了**知识复利闭环**：
+
+1. **做新任务前自动查库**：启动新课题时，Agent 先检索 [domains/_index.md](./domains/_index.md) —— 如果你之前做过同类器件，直接加载对应的 `domains/<device>.md`（几何真源、硬锚点、避坑经验），避免从零踩坑。
+2. **做完任务后自动沉淀**：每完成一篇论文或一种新器件（比如你刚做完一个无源微环或光栅耦合器），只需在收口时说一句*“把这次的经验沉淀到 `paper-sim-repro`”*，Agent 会自动：
+   - 把新踩的软件 API/边界/网格坑追加到 [references/solver_pitfalls.md](./references/solver_pitfalls.md)；
+   - 基于 [domains/_template.md](./domains/_template.md) 生成一张新的领域卡片（如 `domains/passive_mrr.md`）并登记到 [domains/_index.md](./domains/_index.md)；
+   - 在 [references/evolution_log.md](./references/evolution_log.md) 追加一条成长记录。
+3. **一键同步到 GitHub**：每次沉淀完后只需运行 `git add . && git commit -m "learn: add <device> domain card" && git push`，你的 GitHub 仓库就会像科研活字典一样持续长大。

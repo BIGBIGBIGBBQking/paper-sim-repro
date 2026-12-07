@@ -56,9 +56,17 @@ A gated 7-stage methodology for reproducing complex multiphysics papers and exec
 - Maintain a concise one-page `handoff.md` from [templates/handoff_template.md](./templates/handoff_template.md).
 - Merge section Markdown reports into one master `.md`, convert via `pandoc` (`--toc --from markdown+tex_math_dollars+pipe_tables`), and style tables/fonts/margins via [templates/polish_docx.py](./templates/polish_docx.py).
 
+### Stage 7 — Self-Evolution Protocol (Skill Growth Loop)
+Before starting a new device reproduction, check [domains/_index.md](./domains/_index.md) and load any matching domain card (`domains/<device>.md`) so past lessons apply immediately.
+At the end of every completed paper reproduction or new device DOE (e.g., passive filters, micro-ring modulators, grating couplers, metasurfaces), **automatically propose and (with user confirmation) write back reusable knowledge**:
+1. **New Solver Pitfall** → Append verified fix to [references/solver_pitfalls.md](./references/solver_pitfalls.md).
+2. **New Discrepancy Pattern** → Append to [references/root_cause_checklist.md](./references/root_cause_checklist.md).
+3. **New Device / Physics Domain** → Create `domains/<device_slug>.md` from [domains/_template.md](./domains/_template.md) and register it in [domains/_index.md](./domains/_index.md).
+4. **Log & Sync** → Append a dated entry to [references/evolution_log.md](./references/evolution_log.md) and remind the user to `git commit && git push` to sync their growing GitHub skill repo.
+
 ## Included Resources
 
 - **Detailed User Guide**: [README.md](./README.md)
-- **Solver Pitfalls**: [references/solver_pitfalls.md](./references/solver_pitfalls.md)
-- **Root-Cause Checklist**: [references/root_cause_checklist.md](./references/root_cause_checklist.md)
+- **Domain Knowledge Base**: [domains/_index.md](./domains/_index.md), [domains/_template.md](./domains/_template.md), [domains/tfln_mzm.md](./domains/tfln_mzm.md)
+- **Solver Pitfalls & Evolution**: [references/solver_pitfalls.md](./references/solver_pitfalls.md), [references/root_cause_checklist.md](./references/root_cause_checklist.md), [references/evolution_log.md](./references/evolution_log.md)
 - **Templates**: [checkpoints_template.csv](./templates/checkpoints_template.csv), [handoff_template.md](./templates/handoff_template.md), [pub_style.py](./templates/pub_style.py), [polish_docx.py](./templates/polish_docx.py)
