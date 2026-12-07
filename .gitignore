@@ -1,0 +1,20 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+
+# Large commercial solver project/result binaries
+*.mph
+*.aedt
+*.aedtresults/
+*.lms
+*.fsp
+*.ldf
+*.log
