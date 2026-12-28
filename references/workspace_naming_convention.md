@@ -54,3 +54,4 @@ D:\sim_projects\2026_<device_slug>\
    - `plot_*.py` — 读取 CSV 生成统一出版级成品图（完全解耦求解）
 4. **数据 CSV 见名知口径**：`<动作>_<变量>_<关键口径>.csv`（如 `sweep_wgap_h450.csv`、`paper_fig3_10.csv`、`design_point_conformal0p8.csv`）。
 5. **根目录零散落**：项目根目录严禁堆放临时 PNG、`.log`、调试脚本或旧版 `.docx`；任何废弃尝试立即移入 `99_archive/`。
+6. **禁止重复建模（单拓扑单模型原则）**：每个仿真软件（COMSOL / HFSS / Lumerical）中，同一拓扑结构只保留 **1 个实际求解口径的参数化主模型**，扫参仅输出 CSV 与图件，严禁每扫一个变量或中间长度就另存一份 `.mph / .aedt / .lms` 克隆体；报告目录 `06_reports/` 与 `section_docs/` 仅保留最终定稿及 1 份原始备份，及时清理中间草稿。
